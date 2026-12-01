@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحيط العربي | المنصة الذكية للغة العربية</title>
+<style>
+  :root {
+    --bg: #060b19;
+    --bg-card: rgba(15, 23, 42, 0.72);
+    --bg-glass: rgba(30, 41, 59, 0.55);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --gold: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.35);
+    --border: rgba(148, 163, 184, 0.16);
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --bg-glass: rgba(241, 245, 249, 0.85);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1d4ed8;
+    --primary-glow: rgba(29, 78, 216, 0.25);
+    --gold: #d97706;
+    --gold-glow: rgba(217, 119, 6, 0.25);
+    --border: rgba(15, 23, 42, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .ambient-glow {
+    position: fixed;
+    top: -15%;
+    right: -10%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ambient-glow-2 {
+    position: fixed;
+    bottom: -15%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #60a5fa, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+  .btn {
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 0.9rem;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--primary-glow);
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #d97706);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--gold-glow);
+  }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .container { max-width: 1220px; margin: 0 auto; padding: 2.5rem 5%; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 3.5rem 5%;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+  @media(max-width: 850px) { .hero { grid-template-columns: 1fr; text-align: center; } }
+  .badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--gold);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.7rem; line-height: 1.25; margin-bottom: 1rem; font-weight: 900; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.8rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  @media(max-width: 850px) { .hero-actions { justify-content: center; } }
+  .card {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.6rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .stat-box {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-box h3 { font-size: 1.5rem; color: var(--gold); }
+  .stat-box p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 2.2rem;
+  }
+  .section-title h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .section-title p { color: var(--text-muted); }
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .course-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+  .course-tag {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    margin-bottom: 0.8rem;
+    width: fit-content;
+  }
+  .course-card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+  .course-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
+  .course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .price { font-weight: 800; color: var(--gold); font-size: 1.1rem; }
+
+  /* Dashboard & Smart Lab */
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .countdown-pill {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  .result-box {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin-top: 1rem;
+  }
+  .word-chip {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    margin: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  /* Flashcards */
+  .flashcard-container {
+    perspective: 1000px;
+    max-width: 520px;
+    margin: 1rem auto;
+    cursor: pointer;
+  }
+  .flashcard {
+    width: 100%;
+    min-height: 190px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--gold);
+    background: var(--bg-glass);
+    text-align: center;
+  }
+  .flashcard-back {
+    transform: rotateY(180deg);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  /* Two Column Split */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 1.5rem;
+  }
+  @media(max-width: 850px) { .two-col { grid-template-columns: 1fr; } }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-glass);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .quiz-option:hover { border-color: var(--gold); }
+  .quiz-option.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Honor Board Empty State */
+  .honor-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+  }
+  .honor-my-rank {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  /* Modals & DRM Player */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.8rem;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+  }
+  .drm-screen {
+    background: #000;
+    border-radius: 12px;
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    margin: 1rem 0;
+    border: 1px solid #334155;
+  }
+  .drm-watermark {
+    position: absolute;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 700;
+    pointer-events: none;
+    animation: floatWatermark 9s infinite alternate ease-in-out;
+  }
+  @keyframes floatWatermark {
+    0% { top: 12%; right: 10%; }
+    50% { top: 72%; right: 55%; }
+    100% { top: 25%; right: 65%; }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--bg-card);
+    border-right: 4px solid var(--gold);
+    color: var(--text);
+    padding: 0.9rem 1.3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 300;
+    display: none;
+    font-weight: 700;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    text-align: center;
+    margin-top: 3rem;
+    background: var(--bg-card);
+  }
+  .dev-badge {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.5rem 1.3rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(59, 130, 246, 0.18));
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<div class="ambient-glow-2"></div>
+
+<header>
+  <div class="logo">🌊 المحيط العربي</div>
+  <nav>
+    <a href="#courses">الصفوف الدراسية</a>
+    <a href="#dashboard">لوحة الطالب والمختبر الذكي</a>
+    <a href="#quiz-section">بنك الأسئلة</a>
+    <button class="btn btn-outline" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
+    <button class="btn btn-primary" onclick="openModal('authModal')">تسجيل / حساب جديد</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="badge">✨ الجيل الجديد لتعلم اللغة العربية بالذكاء الاصطناعي</span>
+    <h1>أبحِر في <span>المحيط العربي</span> نحو الدرجة النهائية</h1>
+    <p>منصة تعليمية متكاملة تجمع بين الشرح المبسط، المساعد الذكي للإعراب والبلاغة، المعجم الفوري، ومصحح التعبير لطلاب المرحلة الثانوية.</p>
+    <div class="hero-actions">
+      <a href="#dashboard" class="btn btn-gold">ادخل مختبر التفوق الذكي</a>
+      <a href="#courses" class="btn btn-outline">استكشف المحاضرات</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><h3>+120</h3><p>محاضرة تفاعلية HD</p></div>
+      <div class="stat-box"><h3>+5000</h3><p>سؤال ببنك الذكاء</p></div>
+      <div class="stat-box"><h3>24/7</h3><p>مساعد لغوي فوري</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom: 1rem; color: var(--gold);">🧭 خريطة التفوق في المنصة</h3>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
+      <li>✅ <strong>المعرب البلاغي الذكي:</strong> تحليل فوري للجمل والأبيات الشعرية.</li>
+      <li>✅ <strong>المعجم الفوري:</strong> المعنى والمضاد والجمع والجذر بضغطة زر.</li>
+      <li>✅ <strong>مصحح التعبير:</strong> تقييم إملائي وأسلوبي لموضوعاتك.</li>
+      <li>✅ <strong>حماية DRM متطورة:</strong> بث فائق الجودة مع علامة مائية لحماية المحتوى.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="container" id="courses">
+  <div class="section-title">
+    <h2>📚 الصفوف والباقات الدراسية</h2>
+    <p>اختر صفك الدراسي واستمتع بتجربة تعلم تفاعلية شاملة</p>
+  </div>
+  <div class="filter-bar">
+    <button class="btn btn-primary" onclick="filterCourses('all', this)">الكل</button>
+    <button class="btn btn-outline" onclick="filterCourses('1sec', this)">الأول الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('2sec', this)">الثاني الثانوي</button>
+    <button class="btn btn-outline" onclick="filterCourses('3sec', this)">الثالث الثانوي</button>
+  </div>
+  <div class="courses-grid" id="coursesGrid">
+    <div class="card course-card" data-grade="3sec">
+      <div>
+        <span class="course-tag">الصف الثالث الثانوي</span>
+        <h3>باقة النحو الشامل والتطبيقات</h3>
+        <p>شرح تفصيلي لجميع الوحدات النحوية مع حل نماذج امتحانات الثانوية العامة.</p>
+      </div>
+      <div class="course-footer">
+        <span class="price">مفعل بالكود</span>
+        <button class="btn btn-primary" onclick="openPlayer('باقة النحو الشامل - 3 ثانوي')">معاينة المحاضرة</button>
+      </div>
+    </div>
+    <div class="card course-card" data-grade="3sec">
+      <div>
+        <span class="course-tag">الصف الثالث الثانوي</span>
+        <h3>أسرار البلاغة والنصوص المتحررة</h3>
+        <p>تدريبات عملية على استخراج الصور البيانية والمحسنات البديعية وتذوق النصوص.</p>
+      </div>
+      <div class="course-footer">
+        <span class="price">مفعل بالكود</span>
+        <button class="btn btn-primary" onclick="openPlayer('أسرار البلاغة - 3 ثانوي')">معاينة المحاضرة</button>
+      </div>
+    </div>
+    <div class="card course-card" data-grade="2sec">
+      <div>
+        <span class="course-tag">الصف الثاني الثانوي</span>
+        <h3>تأسيس النحو والأدب الجاهلي والإسلامي</h3>
+        <p>بناء قاعدة لغوية قوية تؤهلك للتفوق في المرحلة الثانوية بأسلوب مبسط.</p>
+      </div>
+      <div class="course-footer">
+        <span class="price">مفعل بالكود</span>
+        <button class="btn btn-primary" onclick="openPlayer('تأسيس النحو والأدب - 2 ثانوي')">معاينة المحاضرة</button>
+      </div>
+    </div>
+    <div class="card course-card" data-grade="1sec">
+      <div>
+        <span class="course-tag">الصف الأول الثانوي</span>
+        <h3>مدخل البلاغة والأفعال الناقصة والتامة</h3>
+        <p>شرح تفاعلي مدعوم ببطاقات استذكار واختبارات إلكترونية عقب كل حصة.</p>
+      </div>
+      <div class="course-footer">
+        <span class="price">مفعل بالكود</span>
+        <button class="btn btn-primary" onclick="openPlayer('مدخل البلاغة - 1 ثانوي')">معاينة المحاضرة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="dashboard">
+  <div class="card">
+    <div class="dashboard-header">
+      <div>
+        <h2>🎓 لوحة الطالب ومختبر التفوق الذكي</h2>
+        <p style="color: var(--text-muted);">مرحباً بك يا <strong id="studentNameDisplay" style="color: var(--gold);">طالب المحيط</strong> | كود الطالب: <span id="studentCodeDisplay">MOH-1042</span></p>
+      </div>
+      <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+        <span class="countdown-pill" id="examCountdown">⏳ متبقي 195 يوماً على الامتحانات</span>
+        <span class="badge" style="margin:0;">🏆 نقاطك: <span id="studentPoints">0</span> نقطة</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-ai', this)">🤖 المعرب البلاغي الذكي</button>
+      <button class="tab-btn" onclick="switchTab('tab-dict', this)">📖 المعجم الفوري</button>
+      <button class="tab-btn" onclick="switchTab('tab-essay', this)">✍️ مصحح التعبير</button>
+      <button class="tab-btn" onclick="switchTab('tab-cards', this)">🗂️ بطاقات الاستذكار</button>
+      <button class="tab-btn" onclick="switchTab('tab-code', this)">🔑 تفعيل الأكواد والمؤقت</button>
+    </div>
+
+    <!-- Tab 1: AI Grammar & Rhetoric -->
+    <div id="tab-ai" class="tab-panel active">
+      <h3>🤖 المساعد الذكي للإعراب والبلاغة</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">اكتب جملة نحوية أو بيتاً شعرياً ليقوم المساعد بتحليل الكلمات واستخراج مواطن الجمال:</p>
+      <input type="text" id="aiInput" placeholder="مثال: العلمُ نورٌ يهدي العقولَ في ظلامِ الجهلِ">
+      <button class="btn btn-gold" onclick="analyzeArabic()">تحليل وإعراب فوري</button>
+      <div id="aiResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Tab 2: Instant Dictionary -->
+    <div id="tab-dict" class="tab-panel">
+      <h3>📖 المعجم اللغوي الفوري</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">ابحث عن أي كلمة لمعرفة معناها، مضادها، جمعها، وجذرها اللغوي (جرب: السؤدد، يرنو، جلي، شتات):</p>
+      <div style="display: flex; gap: 0.6rem;">
+        <input type="text" id="dictInput" placeholder="اكتب الكلمة هنا..." style="margin-bottom:0;">
+        <button class="btn btn-primary" onclick="lookupWord()">بحث</button>
+      </div>
+      <div id="dictResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Tab 3: Essay Corrector -->
+    <div id="tab-essay" class="tab-panel">
+      <h3>✍️ مصحح التعبير والمقالات</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">اكتب فقرة تعبيرية لتقييم عدد الكلمات، علامات الترقيم، والأخطاء الإملائية الشائعة:</p>
+      <textarea id="essayInput" rows="4" placeholder="اكتب موضوع التعبير أو الفقرة هنا..."></textarea>
+      <button class="btn btn-gold" onclick="checkEssay()">فحص وتقييم المقال</button>
+      <div id="essayResult" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Tab 4: Flashcards -->
+    <div id="tab-cards" class="tab-panel">
+      <h3 style="text-align:center;">🗂️ بطاقات الاستذكار السريعة (اضغط لقلب البطاقة)</h3>
+      <div class="flashcard-container" onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
+        <div class="flashcard" id="flashcardEl">
+          <div class="flashcard-face">
+            <span class="badge">سؤال / قاعدة</span>
+            <h3 id="cardFront">ما إعراب الاسم الواقع بعد «لولا»؟</h3>
+            <small style="color: var(--text-muted); margin-top: 0.8rem;">اضغط لرؤية الإجابة</small>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="badge">الإجابة النموذجية</span>
+            <p id="cardBack" style="font-weight:700;">يُعرب مبتدأ مرفوعاً، وخبره محذوف وجوباً تقديره «موجود».</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top: 1rem;">
+        <button class="btn btn-outline" onclick="nextCard()">البطاقة التالية ⬅️</button>
+      </div>
+    </div>
+
+    <!-- Tab 5: Code Activation & Pomodoro -->
+    <div id="tab-code" class="tab-panel">
+      <div class="courses-grid">
+        <div>
+          <h3>🔑 تفعيل كود المحاضرة</h3>
+          <p style="color: var(--text-muted); margin-bottom: 0.8rem;">أدخل كود السنتر أو الكارت لفتح المحاضرات (جرب: <strong>MOHIT2026</strong>):</p>
+          <input type="text" id="codeInput" placeholder="أدخل الكود هنا...">
+          <button class="btn btn-primary" onclick="activateCode()">تفعيل الكود الآن</button>
+        </div>
+        <div>
+          <h3>⏱️ مؤقت التركيز للمذاكرة (Pomodoro)</h3>
+          <p style="color: var(--text-muted); margin-bottom: 0.8rem;">نظم وقت مذاكرتك بنظام 25 دقيقة تركيز:</p>
+          <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold); margin-bottom: 0.8rem;" id="timerDisplay">25:00</div>
+          <div style="display:flex; gap:0.6rem;">
+            <button class="btn btn-gold" onclick="startTimer()">بدء</button>
+            <button class="btn btn-outline" onclick="resetTimer()">إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="quiz-section">
+  <div class="two-col">
+    <!-- Smart Question Bank -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h3>🧠 بنك الأسئلة الذكي التكيّفي</h3>
+        <select id="quizBranch" onchange="loadQuiz()" style="width:auto; margin:0;">
+          <option value="nahw">فرع النحو</option>
+          <option value="balagha">فرع البلاغة</option>
+          <option value="adab">فرع الأدب</option>
+        </select>
+      </div>
+      <div id="quizContainer"></div>
+      <button class="btn btn-gold" style="margin-top:0.8rem;" onclick="submitQuiz()">تصحيح الإجابات وإضافة النقاط</button>
+      <div id="quizScoreBox" class="result-box" style="display:none;"></div>
+    </div>
+
+    <!-- Honor Board (Without Preset Student Names) -->
+    <div class="card">
+      <h3 style="margin-bottom: 0.5rem;">🏆 لوحة شرف أوائل الأسبوع</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">تُحدَّث القائمة تلقائياً بناءً على نقاط الطلاب في الاختبارات الأسبوعية.</p>
+      
+      <div class="honor-my-rank" id="myHonorCard" style="display:none;">
+        <span>🥇 <span id="honorUserName">طالب المحيط</span> (أنت)</span>
+        <span style="color: var(--gold);" id="honorUserPoints">0 نقطة</span>
+      </div>
+
+      <div class="honor-empty" id="honorEmptyState">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏅</div>
+        <p style="font-weight: 700; color: var(--text); margin-bottom: 0.3rem;">لوحة الشرف بانتظار المتفوقين!</p>
+        <p style="font-size: 0.85rem;">سجّل حسابك وحل اختبارات بنك الأسئلة الذكي لتتصدر القائمة بنقاطك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="justify-content:center; margin-bottom:0.5rem;">🌊 منصة المحيط العربي</div>
+  <p style="color: var(--text-muted); font-size: 0.9rem;">جميع الحقوق محفوظة © 2026 - بيئة تعليمية ذكية لطلاب المرحلة الثانوية</p>
+  <div class="dev-badge">💻 مطور : محمد عوض</div>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom: 1rem;">👤 تسجيل الدخول / إنشاء حساب طالب</h3>
+    <input type="text" id="regName" placeholder="اسم الطالب الثلاثي">
+    <input type="tel" id="regPhone" placeholder="رقم هاتف الطالب (للعلامة المائية)">
+    <select id="regGrade">
+      <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+      <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+      <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+    </select>
+    <div style="display:flex; gap:0.7rem; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeModal('authModal')">إغلاق</button>
+      <button class="btn btn-primary" onclick="saveStudent()">حفظ ودخول المنصة</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRM Video Modal -->
+<div class="modal-backdrop" id="playerModal">
+  <div class="modal-box">
+    <h3 id="playerTitle">🎬 مشغل المحاضرات المحمي</h3>
+    <div class="drm-screen">
+      <div class="drm-watermark" id="drmWatermark">MOH-1042 | 01000000000</div>
+      <div style="font-size: 2.5rem;">▶️</div>
+      <p style="margin-top:0.5rem; font-weight:700;">بث محمي بتقنية DRM</p>
+      <small style="color:#94a3b8;">يمنع تصوير الشاشة لحماية حقوق الملكية</small>
+    </div>
+    <div style="text-align:left;">
+      <button class="btn btn-outline" onclick="closeModal('playerModal')">إغلاق المشغل</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+  let studentData = { name: "طالب المحيط", phone: "01000000000", code: "MOH-1042", points: 0 };
+
+  function showToast(msg) {
+    const t = document.getElementById('toastBox');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = isDark ? '🌙 ليلي' : '☀️ نهاري';
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function saveStudent() {
+    const name = document.getElementById('regName').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    if (!name) { showToast('⚠️ يرجى إدخال اسم الطالب أولاً'); return; }
+    studentData.name = name;
+    if (phone) studentData.phone = phone;
+    studentData.code = 'MOH-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('studentNameDisplay').textContent = studentData.name;
+    document.getElementById('studentCodeDisplay').textContent = studentData.code;
+    document.getElementById('drmWatermark').textContent = `${studentData.code} | ${studentData.phone}`;
+    document.getElementById('honorUserName').textContent = studentData.name;
+    closeModal('authModal');
+    showToast(`🎉 أهلاً بك يا ${studentData.name} في المحيط العربي!`);
+  }
+
+  function openPlayer(title) {
+    document.getElementById('playerTitle').textContent = '🎬 ' + title;
+    openModal('playerModal');
+  }
+
+  function filterCourses(grade, btn) {
+    document.querySelectorAll('.filter-bar .btn').forEach(b => b.className = 'btn btn-outline');
+    btn.className = 'btn btn-primary';
+    document.querySelectorAll('.course-card').forEach(card => {
+      card.style.display = (grade === 'all' || card.dataset.grade === grade) ? 'flex' : 'none';
+    });
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  // AI Grammar & Rhetoric Analyzer
+  function analyzeArabic() {
+    const text = document.getElementById('aiInput').value.trim();
+    const resBox = document.getElementById('aiResult');
+    if (!text) { showToast('⚠️ اكتب جملة أو بيتاً شعرياً للتحليل'); return; }
+    const words = text.split(/\s+/);
+    let chipsHtml = words.map((w, idx) => {
+      let role = "اسم / لفظ سياقي";
+      if (w.startsWith("ال")) role = "اسم معرّف بـ (ال)";
+      else if (["في", "من", "إلى", "على", "عن"].includes(w)) role = "حرف جر مبني";
+      else if (idx === 0) role = "مبتدأ / صدر جملة";
+      else if (idx === 1) role = "خبر / مكمل معنى";
+      return `<span class="word-chip"><strong>${w}</strong>: ${role}</span>`;
+    }).join("");
+
+    let rhetoric = "تعبير حقيقي يعتمد على الإسناد المباشر.";
+    if (text.includes("نور") || text.includes("بحر") || text.includes("شمس") || text.includes("ظلام")) {
+      rhetoric = "تشبيه بليغ أو استعارة تصريحية توحي بالأثر المعنوي وتجسد الفكرة (سر الجمال: التجسيم أو التوضيح).";
+    }
+    resBox.innerHTML = `
+      <h4 style="color:var(--gold); margin-bottom:0.5rem;">📌 التحليل النحوي والصرفي للكلمات:</h4>
+      <div>${chipsHtml}</div>
+      <h4 style="color:var(--primary); margin-top:0.9rem; margin-bottom:0.3rem;">🎨 التذوق البلاغي:</h4>
+      <p>${rhetoric}</p>
+    `;
+    resBox.style.display = 'block';
+  }
+
+  // Instant Dictionary
+  const dictionaryDB = {
+    "السؤدد": { meaning: "المجد والشرف والسيادة", opposite: "الضعة والهوان", plural: "لا جمع لها من لفظها", root: "س و د" },
+    "يرنو": { meaning: "يديم النظر في سكون وطموح", opposite: "يعرض ويغض الطرف", plural: "فعل مضارع", root: "ر ن و" },
+    "جلي": { meaning: "واضح وظاهر للعيان", opposite: "غامض وخفي", plural: "أجلاء", root: "ج ل و" },
+    "شتات": { meaning: "تفرق وتباعد", opposite: "اجتماع ووحدة", plural: "أشتات", root: "ش ت ت" }
+  };
+
+  function lookupWord() {
+    const w = document.getElementById('dictInput').value.trim();
+    const resBox = document.getElementById('dictResult');
+    if (!w) { showToast('⚠️ أدخل كلمة للبحث'); return; }
+    const entry = dictionaryDB[w];
+    if (entry) {
+      resBox.innerHTML = `
+        <h4 style="color:var(--gold); margin-bottom:0.5rem;">📖 بطاقة كلمة «${w}»:</h4>
+        <p><strong>المعنى:</strong> ${entry.meaning}</p>
+        <p><strong>المضاد:</strong> ${entry.opposite}</p>
+        <p><strong>الجمع / التصريف:</strong> ${entry.plural}</p>
+        <p><strong>الجذر المعجمي:</strong> (${entry.root})</p>
+      `;
+    } else {
+      resBox.innerHTML = `
+        <h4 style="color:var(--gold); margin-bottom:0.4rem;">📖 تحليل الكلمة «${w}»:</h4>
+        <p>كلمة عربية فصيحة؛ يُكشف عنها في المعجم بعد تجريدها من حروف الزيادة. جرب كلمات مثل: <strong>السؤدد، يرنو، جلي، شتات</strong> لعرض البطاقة التفصيلية.</p>
+      `;
+    }
+    resBox.style.display = 'block';
+  }
+
+  // Essay Corrector
+  function checkEssay() {
+    const text = document.getElementById('essayInput').value.trim();
+    const resBox = document.getElementById('essayResult');
+    if (!text) { showToast('⚠️ اكتب فقرة للتقييم'); return; }
+    const wordsCount = text.split(/\s+/).length;
+    const hasPunctuation = /[،.؟!]/.test(text);
+    let notes = [];
+    let score = 10;
+    if (wordsCount < 15) { notes.push("الفقرة قصيرة؛ يُفضل التوسع في الأفكار والاستشهاد."); score -= 2; }
+    if (!hasPunctuation) { notes.push("ينقص النص استخدام علامات الترقيم (الفاصلة والنقطة)."); score -= 2; }
+    if (text.includes(" ان ") || text.includes(" الى ")) { notes.push("انتبه لكتابة همزة القطع في (إنّ / إلى)."); score -= 1; }
+    if (notes.length === 0) notes.push("أسلوب مترابط وخالٍ من الأخطاء الشائعة مع توظيف جيد لعلامات الترقيم.");
+
+    resBox.innerHTML = `
+      <h4 style="color:var(--gold); margin-bottom:0.4rem;">📊 تقرير تقييم التعبير (${score}/10):</h4>
+      <p><strong>عدد الكلمات:</strong> ${wordsCount} كلمة</p>
+      <ul style="margin-right:1.2rem; margin-top:0.4rem;">${notes.map(n => `<li>${n}</li>`).join("")}</ul>
+    `;
+    resBox.style.display = 'block';
+  }
+
+  // Flashcards
+  const cards = [
+    { q: "ما إعراب الاسم الواقع بعد «لولا»؟", a: "يُعرب مبتدأ مرفوعاً، وخبره محذوف وجوباً تقديره «موجود»." },
+    { q: "ما سر جمال التشبيه البليغ؟", a: "التشخيص (إذا شُبّه غير العاقل بعاقل) أو التجسيم (المعنوي بالمادي) أو التوضيح." },
+    { q: "متى يقترن جواب الشرط بالفاء؟", a: "اسمية، طلبية، وبجامد، وبما، ولن، وقد، وبالتسويف." }
+  ];
+  let cardIdx = 0;
+  function nextCard() {
+    cardIdx = (cardIdx + 1) % cards.length;
+    document.getElementById('flashcardEl').classList.remove('flipped');
+    setTimeout(() => {
+      document.getElementById('cardFront').textContent = cards[cardIdx].q;
+      document.getElementById('cardBack').textContent = cards[cardIdx].a;
+    }, 200);
+  }
+
+  // Activation Code & Pomodoro
+  function activateCode() {
+    const code = document.getElementById('codeInput').value.trim().toUpperCase();
+    if (code === 'MOHIT2026') {
+      showToast('✅ تم تفعيل باقة المحيط العربي بنجاح!');
+    } else {
+      showToast('❌ الكود غير صحيح، جرب الكود التجريبي MOHIT2026');
+    }
+  }
+
+  let timerSec = 25 * 60, timerInterval = null;
+  function updateTimerUI() {
+    const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const s = String(timerSec % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (timerSec > 0) { timerSec--; updateTimerUI(); }
+      else { clearInterval(timerInterval); timerInterval = null; showToast('⏰ انتهت جلسة التركيز! خذ استراحة قصيرة.'); }
+    }, 1000);
+  }
+  function resetTimer() {
+    clearInterval(timerInterval); timerInterval = null; timerSec = 25 * 60; updateTimerUI();
+  }
+
+  // Smart Question Bank
+  const quizzes = {
+    nahw: [
+      { q: "1. «لولا العلمُ لانتشر الجهلُ» — إعراب كلمة (العلم):", opts: ["فاعل مرفوع", "مبتدأ مرفوع", "اسم لولا منصوب"], ans: 1 },
+      { q: "2. «أصبحنا وأصبح الملكُ للهِ» — نوع الفعل (أصبح) في الجملتين على الترتيب:", opts: ["تام - ناقص", "ناقص - تام", "كلاهما ناقص"], ans: 0 }
+    ],
+    balagha: [
+      { q: "1. «الكتابُ صديقٌ وفيٌّ» — نوع الصورة البيانية:", opts: ["تشبيه بليغ", "استعارة تصريحية", "مجاز مرسل"], ans: 0 },
+      { q: "2. المحسن البديعي بين (الليل والنهار) يُسمى:", opts: ["جناس تام", "طباق إيجاب", "تصريع"], ans: 1 }
+    ],
+    adab: [
+      { q: "1. من أشهر شعراء المعلقات في العصر الجاهلي:", opts: ["امرؤ القيس", "أحمد شوقي", "حافظ إبراهيم"], ans: 0 },
+      { q: "2. اتسمت مدرسة الإحياء والبعث بـ:", opts: ["الغموض والرمزية", "محاكاة القدماء في الوزن والقافية", "الشعر المرسل"], ans: 1 }
+    ]
+  };
+
+  let userAnswers = {};
+  function loadQuiz() {
+    const branch = document.getElementById('quizBranch').value;
+    const container = document.getElementById('quizContainer');
+    userAnswers = {};
+    document.getElementById('quizScoreBox').style.display = 'none';
+    container.innerHTML = quizzes[branch].map((item, qIdx) => `
+      <div style="margin-bottom:1.1rem;">
+        <p style="font-weight:700; margin-bottom:0.5rem;">${item.q}</p>
+        ${item.opts.map((opt, oIdx) => `
+          <button class="quiz-option" onclick="selectOpt(${qIdx}, ${oIdx}, this)">${opt}</button>
+        `).join("")}
+      </div>
+    `).join("");
+  }
+
+  function selectOpt(qIdx, oIdx, btn) {
+    userAnswers[qIdx] = oIdx;
+    btn.parentElement.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function submitQuiz() {
+    const branch = document.getElementById('quizBranch').value;
+    const qs = quizzes[branch];
+    let correct = 0;
+    qs.forEach((item, idx) => { if (userAnswers[idx] === item.ans) correct++; });
+    const earned = correct * 50;
+    studentData.points += earned;
+    document.getElementById('studentPoints').textContent = studentData.points;
+
+    if (studentData.points > 0) {
+      document.getElementById('honorEmptyState').style.display = 'none';
+      document.getElementById('myHonorCard').style.display = 'flex';
+      document.getElementById('honorUserName').textContent = studentData.name;
+      document.getElementById('honorUserPoints').textContent = studentData.points + ' نقطة';
+    }
+
+    const box = document.getElementById('quizScoreBox');
+    box.innerHTML = `<strong>نتيجتك:</strong> ${correct} من ${qs.length} — حصلت على <strong>+${earned} نقطة</strong> في رصيدك ولوحة الشرف!`;
+    box.style.display = 'block';
+    showToast(`🏆 أحسنت! أُضيفت ${earned} نقطة إلى رصيدك`);
+  }
+
+  loadQuiz();
+</script>
+</body>
+</html>
